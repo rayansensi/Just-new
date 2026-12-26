@@ -1,146 +1,2437 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>5013 — RayanXStore Hub</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-  :root {
-    --bg: #0b0f14;
-    --card: #141b24;
-    --card-border: #1e2938;
-    --accent: #38bdf8;
-    --green: #22c55e;
-    --text: #f1f5f9;
-    --muted: #64748b;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 20px 16px 100px; max-width: 480px; margin: 0 auto; }
-  
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .header h1 { font-size: 22px; font-weight: 700; }
-  .settings-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--accent); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050506" />
+  <title>OBSIDIAN // X — RAYANXSTORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-elev: #0c0c0f;
+      --card: rgba(14, 14, 18, 0.88);
+      --card-solid: #111115;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f5f7;
+      --text-dim: #9a9aa6;
+      --text-muted: #63636e;
+      --white: #ffffff;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
 
-  .hero-card { background: linear-gradient(145deg, #131c28, #0f1620); border: 1px solid var(--card-border); border-radius: 20px; padding: 18px; margin-bottom: 18px; }
-  .hero-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-  .app-icon { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #38bdf8); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; box-shadow: 0 4px 16px rgba(56,189,248,0.25); }
-  .title-row { display: flex; align-items: center; gap: 8px; }
-  .title-row h2 { font-size: 22px; font-weight: 800; }
-  .badge-ver { background: rgba(56,189,248,0.15); color: var(--accent); font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 600; }
-  .subtitle { color: var(--muted); font-size: 11px; letter-spacing: 0.6px; margin-top: 2px; }
-  .status-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(34,197,94,0.15); color: var(--green); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .info-box { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 12px; }
-  .info-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-  .info-val { font-size: 14px; font-weight: 600; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
 
-  .section-title { font-size: 13px; color: var(--muted); font-weight: 600; margin: 18px 0 10px 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .list-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; overflow: hidden; }
-  .list-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--card-border); cursor: pointer; transition: 0.15s; text-decoration: none; color: inherit; }
-  .list-item:last-child { border-bottom: none; }
-  .list-item:active { background: rgba(255,255,255,0.04); }
-  .item-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(56,189,248,0.12); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-  .item-text h3 { font-size: 15px; font-weight: 600; }
-  .item-text p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .arrow { margin-left: auto; color: var(--muted); font-size: 18px; }
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.085), transparent 60%),
+        radial-gradient(circle at 85% 90%, rgba(255, 255, 255, 0.035), transparent 40%),
+        radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+    }
 
-  .tab-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 448px; background: rgba(20, 27, 36, 0.92); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 26px; display: flex; justify-content: space-around; padding: 10px 6px; }
-  .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); cursor: pointer; }
-  .tab.active { color: var(--accent); font-weight: 600; }
-  .tab span { font-size: 18px; }
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
-  .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #000; padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; display: none; z-index: 99; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
-</style>
+    /* Hidden utility */
+    .hidden { display: none !important; }
+
+    /* Brand & Logo */
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1b1b21, #09090b);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    .brand-mark svg { width: 20px; height: 20px; }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+    .dot.amber { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .dot.red { background: var(--red); box-shadow: 0 0 10px var(--red); animation: none; }
+    .dot.white { background: var(--white); box-shadow: 0 0 10px rgba(255,255,255,0.75); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in { animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Glass Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255,255,255,0.09); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--white);
+      color: #050506;
+      border-color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 26px rgba(255,255,255,0.14);
+    }
+    .btn-primary:hover { background: #e7e7ec; border-color: #e7e7ec; }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.28);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); }
+
+    .btn-warn {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.28);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .btn-warn:hover { background: rgba(245, 158, 11, 0.16); }
+
+    .btn-ok {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.28);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .btn-block { width: 100%; }
+
+    /* Inputs */
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      padding: 12px 14px;
+      min-height: 46px;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+    }
+
+    .select option { background: #101014; color: #f5f5f7; }
+
+    /* LOGIN VIEW */
+    .login-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0 36px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 28px 24px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 20%; right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    }
+
+    .login-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .login-hero h1 {
+      font-family: var(--font-display);
+      font-size: 27px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .login-hero p {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      margin-bottom: 22px;
+    }
+
+    .key-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .key-input-wrap .input {
+      padding-right: 76px;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .paste-btn {
+      position: absolute;
+      right: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .paste-btn:hover { background: rgba(255,255,255,0.16); }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.09);
+      color: #fecaca;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .trust-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .trust-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .login-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    /* TOP BAR (User & Admin) */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1;
+      min-width: fit-content;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: #050506;
+      box-shadow: 0 4px 14px rgba(255,255,255,0.12);
+    }
+
+    /* User Panel Session Strip */
+    .session-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-tile {
+      padding: 13px 14px;
+    }
+
+    .meta-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      word-break: break-all;
+    }
+
+    .meta-v.green { color: #6ee7b7; }
+    .meta-v.amber { color: #fcd34d; }
+
+    /* Control Modules */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover, .chip.active {
+      background: var(--white);
+      color: #050506;
+      border-color: var(--white);
+      font-weight: 600;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .module-card {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .module-card.on {
+      border-color: rgba(255,255,255,0.34);
+      background: linear-gradient(145deg, rgba(255,255,255,0.075), rgba(14,14,18,0.92));
+    }
+
+    .module-info h3 {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .module-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.07);
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .module-info p {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: #1c1c22;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #6d6d78;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .module-card.on .switch {
+      background: var(--white);
+      border-color: var(--white);
+    }
+
+    .module-card.on .switch::after {
+      transform: translateX(20px);
+      background: #050506;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .note-strip {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Sensi Section */
+    .panel-pad { padding: 18px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .slider-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--white);
+      background: rgba(255,255,255,0.07);
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid #050506;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.5);
+      cursor: pointer;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 12.5px;
+    }
+
+    .opt-item span:last-child {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    /* ADMIN DASHBOARD */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      padding: 13px 14px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .generated-box {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .new-key-row {
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .key-code {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      word-break: break-all;
+    }
+
+    /* Key Cards List */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .toolbar .input { flex: 1; min-width: 180px; }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .key-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .key-card {
+      padding: 14px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+    }
+
+    .key-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .b-active { color: #6ee7b7; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); }
+    .b-unused { color: #e4e4e7; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); }
+    .b-paused { color: #fcd34d; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); }
+    .b-expired, .b-danger { color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); }
+    .b-info { color: #cbd5e1; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.25); }
+
+    .key-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 10px;
+      font-size: 11.5px;
+    }
+
+    .km-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .km-val {
+      font-family: var(--font-mono);
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .key-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Logs List */
+    .log-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .log-row {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.022);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .log-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .log-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      word-break: break-all;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border: 1px dashed rgba(255,255,255,0.12);
+      border-radius: 12px;
+    }
+
+    /* Sim banner */
+    .sim-bar {
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 380px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(18, 18, 22, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--white);
+      padding: 11px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      animation: fadeUp 0.22s ease;
+    }
+
+    /* Confirm Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 22px;
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 22px 18px 18px; }
+      .login-hero h1 { font-size: 24px; }
+      .topbar { padding: 11px 12px; }
+      .panel-pad { padding: 14px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Active simulated device indicator -->
+    <div id="simBar" class="sim-bar hidden">
+      <span>SIMULATED DEVICE: <strong id="simBarId"></strong></span>
+      <button class="btn btn-sm" id="resetSimBtn" type="button">Use Real Device</button>
+    </div>
 
-  <div class="toast" id="toast">Loaded!</div>
-
-  <div class="header">
-    <h1>Features</h1>
-    <div class="settings-btn" onclick="notify('RayanXStore Hub v3.2')">⚙</div>
-  </div>
-
-  <div class="hero-card">
-    <div class="hero-top">
-      <div class="app-icon">RX</div>
-      <div>
-        <div class="title-row">
-          <h2>5013</h2>
-          <span class="badge-ver">v3.2.22</span>
+    <!-- ===================== VIEW 1: LOGIN GATE ===================== -->
+    <section id="loginView" class="login-wrap fade-in">
+      <div class="card login-card">
+        <div class="login-top">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#FFFFFF" stroke-width="1.6"/>
+                <path d="M12 6L16.5 9V15L12 18L7.5 15V9L12 6Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">OBSIDIAN // X</div>
+              <div class="brand-sub">RAYANXSTORE ENGINE</div>
+            </div>
+          </div>
+          <div class="status-pill"><span class="dot"></span>v9.0</div>
         </div>
-        <div class="subtitle">RAYANXSTORE • IOS SUITE HUB</div>
-      </div>
-    </div>
 
-    <div class="status-pill"><span class="dot"></span> Ready</div>
+        <div class="login-hero">
+          <h1>Precision Control.<br />Single-Device Access.</h1>
+          <p>Enter your verified license key to unlock the obsidian optimization suite and device tuning console.</p>
+        </div>
 
-    <div class="info-grid">
-      <div class="info-box">
-        <div class="info-label">System</div>
-        <div class="info-val">iOS Ready</div>
+        <form id="loginForm" autocomplete="off">
+          <label class="field-label" for="accessKeyInput">
+            <span>Access Key</span>
+            <span id="loginDeviceTag">DEV-READY</span>
+          </label>
+          <div class="key-input-wrap">
+            <input
+              id="accessKeyInput"
+              class="input"
+              type="text"
+              placeholder="OBX-XXXX-XXXX"
+              spellcheck="false"
+              autocapitalize="characters"
+            />
+            <button type="button" class="paste-btn" id="pasteKeyBtn">PASTE</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">
+            AUTHENTICATE
+          </button>
+          <div id="loginError" class="alert-box hidden" role="alert"></div>
+        </form>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-val">1-DEV</div>
+            <div class="trust-lbl">Locked Key</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">0–200</div>
+            <div class="trust-lbl">Sensi Suite</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">LIVE</div>
+            <div class="trust-lbl">Auto Expiry</div>
+          </div>
+        </div>
       </div>
-      <div class="info-box">
-        <div class="info-label">Store Status</div>
-        <div class="info-val" style="color: var(--green);">VIP Live</div>
+      <div class="login-footer">OBSIDIAN // X &bull; POWERED BY RAYANXSTORE</div>
+    </section>
+
+    <!-- ===================== VIEW 2: USER PANEL ===================== -->
+    <section id="userView" class="hidden fade-in">
+      <header class="card topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#FFFFFF" stroke-width="1.6"/>
+              <path d="M12 6L16.5 9V15L12 18L7.5 15V9L12 6Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">OBSIDIAN // X</div>
+            <div class="brand-sub">VERIFIED LICENSE</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="status-pill"><span class="dot"></span>ACTIVE</div>
+          <button class="btn btn-sm" id="userLogoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="session-banner">
+        <div class="card meta-tile">
+          <div class="meta-k">License Key</div>
+          <div class="meta-v" id="uKeyCode">—</div>
+        </div>
+        <div class="card meta-tile">
+          <div class="meta-k">Expires In</div>
+          <div class="meta-v green" id="uCountdown">—</div>
+        </div>
+        <div class="card meta-tile">
+          <div class="meta-k">Bound Device</div>
+          <div class="meta-v" id="uDeviceId">—</div>
+        </div>
       </div>
-    </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-user-tab="controls" type="button">Engine Controls</button>
+        <button class="tab-btn" data-user-tab="sensi" type="button">Sensi &amp; Optimizer</button>
+      </div>
+
+      <!-- User Tab: Engine Controls -->
+      <div id="userTabControls">
+        <div class="section-head">
+          <div class="section-title">CORE PRESET MODULES</div>
+          <div class="preset-row">
+            <button class="chip" data-preset="balanced" type="button">Balanced</button>
+            <button class="chip" data-preset="rush" type="button">Rush</button>
+            <button class="chip" data-preset="all" type="button">All On</button>
+            <button class="chip" data-preset="off" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="module-grid" id="moduleGrid"></div>
+
+        <div class="note-strip">
+          Visual configuration UI preset board for layout testing and playstyle selection. Use <strong>Sensi &amp; Optimizer</strong> for real 0–200 device sensitivity presets and mobile performance checklists.
+        </div>
+      </div>
+
+      <!-- User Tab: Sensi & Optimizer -->
+      <div id="userTabSensi" class="hidden">
+        <div class="card panel-pad">
+          <div class="section-head">
+            <div class="section-title">0–200 SENSITIVITY GENERATOR</div>
+            <button class="btn btn-primary btn-sm" id="genSensiBtn" type="button">Generate Optimal</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="sensiDevice">Device Tier</label>
+              <select id="sensiDevice" class="select">
+                <option value="iphone">iPhone (iOS / High Touch)</option>
+                <option value="android_high">Android Flagship (120Hz+)</option>
+                <option value="android_mid">Android Mid-Range (60–90Hz)</option>
+                <option value="android_low">Android Low-End (2–4GB RAM)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="sensiStyle">Playstyle</label>
+              <select id="sensiStyle" class="select">
+                <option value="rush">Aggressive Rush / SMG</option>
+                <option value="onetap">One-Tap Headshot</option>
+                <option value="balanced">Balanced Ranked</option>
+                <option value="sniper">Sniper / Long Range</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-list" id="sliderList"></div>
+
+          <div class="session-banner" style="margin-top:16px; margin-bottom:12px;">
+            <div class="card meta-tile" style="background:rgba(255,255,255,0.03);">
+              <div class="meta-k">Suggested DPI / Cursor</div>
+              <div class="meta-v" id="recDpi">—</div>
+            </div>
+            <div class="card meta-tile" style="background:rgba(255,255,255,0.03);">
+              <div class="meta-k">Fire Button Size</div>
+              <div class="meta-v" id="recFireBtn">—</div>
+            </div>
+          </div>
+
+          <button class="btn btn-block" id="copySensiBtn" type="button">Copy Full Sensitivity Settings</button>
+        </div>
+
+        <div class="card panel-pad" style="margin-top: 12px;">
+          <div class="section-title" style="margin-bottom: 4px;">DEVICE OPTIMIZATION CHECKLIST</div>
+          <div class="opt-list">
+            <div class="opt-item"><span>Enable High FPS / Max Refresh Rate</span><span>60–120 Hz</span></div>
+            <div class="opt-item"><span>Close Background Apps &amp; Clear Cache</span><span>FREE RAM</span></div>
+            <div class="opt-item"><span>Disable Battery Saver / Low Power Mode</span><span>FULL CPU</span></div>
+            <div class="opt-item"><span>Use Graphics Smooth / Standard in Hot Rooms</span><span>NO DROP</span></div>
+            <div class="opt-item"><span>Stable Ping Mode (Turn Off Auto Downloads)</span><span>LOW MS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 3: ADMIN DASHBOARD ===================== -->
+    <section id="adminView" class="hidden fade-in">
+      <header class="card topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#FFFFFF" stroke-width="1.6"/>
+              <circle cx="12" cy="12" r="3" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">OBSIDIAN // ADMIN</div>
+            <div class="brand-sub">KEY &amp; DEVICE COMMAND</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm" id="simDeviceBtn" type="button">Simulate Device</button>
+          <button class="btn btn-sm btn-danger" id="adminExitBtn" type="button">Exit</button>
+        </div>
+      </header>
+
+      <div class="kpi-grid" id="adminKpis"></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-admin-tab="generate" type="button">Generate</button>
+        <button class="tab-btn" data-admin-tab="keys" type="button">Keys</button>
+        <button class="tab-btn" data-admin-tab="logs" type="button">Login Logs</button>
+        <button class="tab-btn" data-admin-tab="resets" type="button">Resets &amp; Backup</button>
+      </div>
+
+      <!-- Admin Tab: Generate -->
+      <div id="adminTabGenerate" class="card panel-pad">
+        <div class="section-head">
+          <div class="section-title">GENERATE LICENSE KEYS</div>
+          <div class="preset-row">
+            <button class="chip" data-dur="10:minutes" type="button">10m Test</button>
+            <button class="chip" data-dur="1:days" type="button">1d</button>
+            <button class="chip" data-dur="7:days" type="button">7d</button>
+            <button class="chip active" data-dur="30:days" type="button">30d</button>
+            <button class="chip" data-dur="0:lifetime" type="button">Lifetime</button>
+          </div>
+        </div>
+
+        <form id="genForm">
+          <div class="gen-grid">
+            <div>
+              <label class="field-label" for="genLabel">Buyer / Note</label>
+              <input id="genLabel" class="input" type="text" placeholder="e.g. Kamal - iPhone 15" />
+            </div>
+            <div>
+              <label class="field-label" for="genPrefix">Prefix</label>
+              <input id="genPrefix" class="input" type="text" value="OBX" maxlength="8" />
+            </div>
+            <div>
+              <label class="field-label" for="genDurVal">Duration</label>
+              <input id="genDurVal" class="input" type="number" min="0" value="30" />
+            </div>
+            <div>
+              <label class="field-label" for="genDurUnit">Unit</label>
+              <select id="genDurUnit" class="select">
+                <option value="minutes">Minutes</option>
+                <option value="hours">Hours</option>
+                <option value="days" selected>Days</option>
+                <option value="lifetime">Lifetime</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="genQty">Quantity (1–20)</label>
+              <input id="genQty" class="input" type="number" min="1" max="20" value="1" />
+            </div>
+            <div>
+              <label class="field-label" for="genTimerMode">Countdown Start</label>
+              <select id="genTimerMode" class="select">
+                <option value="first_login" selected>On First Login</option>
+                <option value="immediate">Immediately</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">
+            + GENERATE KEY(S)
+          </button>
+        </form>
+
+        <div id="newlyGeneratedBox" class="generated-box hidden"></div>
+      </div>
+
+      <!-- Admin Tab: Keys -->
+      <div id="adminTabKeys" class="hidden">
+        <div class="card panel-pad">
+          <div class="toolbar">
+            <input id="keySearchInput" class="input" type="text" placeholder="Search key, buyer, or device ID..." />
+          </div>
+          <div class="filter-row" id="keyFilters">
+            <button class="chip active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="active" type="button">Active</button>
+            <button class="chip" data-filter="unused" type="button">Unused</button>
+            <button class="chip" data-filter="locked" type="button">Locked</button>
+            <button class="chip" data-filter="paused" type="button">Paused</button>
+            <button class="chip" data-filter="expired" type="button">Expired</button>
+          </div>
+          <div id="keysList" class="key-list"></div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Login Logs -->
+      <div id="adminTabLogs" class="hidden">
+        <div class="card panel-pad">
+          <div class="section-head">
+            <div class="section-title">LOGIN &amp; SECURITY LOGS</div>
+            <button class="btn btn-sm btn-danger" id="clearLogsBtn" type="button">Clear Logs</button>
+          </div>
+          <div class="filter-row" id="logFilters">
+            <button class="chip active" data-lfilter="all" type="button">All</button>
+            <button class="chip" data-lfilter="LOGIN_OK" type="button">Success</button>
+            <button class="chip" data-lfilter="BLOCKED" type="button">Blocked / Failed</button>
+            <button class="chip" data-lfilter="AUTO_EXPIRED" type="button">Expired</button>
+          </div>
+          <div id="logsList" class="log-list"></div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Resets & Backup -->
+      <div id="adminTabResets" class="hidden">
+        <div class="card panel-pad">
+          <div class="section-head">
+            <div class="section-title">DEVICE RESET HISTORY</div>
+            <button class="btn btn-sm btn-danger" id="clearResetsBtn" type="button">Clear History</button>
+          </div>
+          <div id="resetsList" class="log-list"></div>
+        </div>
+
+        <div class="card panel-pad" style="margin-top: 12px;">
+          <div class="section-title" style="margin-bottom: 6px;">LOCAL DATA BACKUP (JSON)</div>
+          <p style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">
+            Data is currently stored in this browser (localStorage). Export a backup anytime before clearing browser data.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn btn-sm btn-primary" id="exportBtn" type="button">Copy Backup JSON</button>
+            <button class="btn btn-sm" id="toggleImportBtn" type="button">Restore Backup</button>
+          </div>
+          <div id="importBox" class="hidden">
+            <textarea id="importJson" class="textarea" rows="4" placeholder="Paste exported JSON here..."></textarea>
+            <button class="btn btn-sm btn-ok" id="doImportBtn" type="button" style="margin-top:8px;">Apply Backup</button>
+          </div>
+        </div>
+
+        <div class="note-strip">
+          <strong>Multi-device note:</strong> Because GitHub Pages serves static HTML only, keys created here stay in this device/browser. Connect Firebase or Supabase to sync keys, 1-device locks, remote pauses, and login logs across all buyers' phones.
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="section-title">Apps &amp; Modules</div>
-  <div class="list-card">
-    <div class="list-item" onclick="notify('ON FIRE iOS — 13 Modules Available')">
-      <div class="item-icon">🔥</div>
-      <div class="item-text">
-        <h3>ON FIRE iOS</h3>
-        <p>Plus Ultra Engine Hub • 100% Safe</p>
-      </div>
-      <div class="arrow">›</div>
-    </div>
-    <div class="list-item" onclick="notify('Zenreg External iOS — 24 Patches')">
-      <div class="item-icon">📱</div>
-      <div class="item-text">
-        <h3>Zenreg External iOS</h3>
-        <p>24 Patches • Pure Headshot Performance</p>
-      </div>
-      <div class="arrow">›</div>
-    </div>
-    <div class="list-item" onclick="notify('Lifetime Sensi & Optimize Pack — Rs. 2,000')">
-      <div class="item-icon">🎯</div>
-      <div class="item-text">
-        <h3>Sensi &amp; Optimize Pack</h3>
-        <p>Android &amp; iOS • Lifetime Rs. 2,000/-</p>
-      </div>
-      <div class="arrow">›</div>
-    </div>
-    <a class="list-item" href="https://wa.me/94766667855" target="_blank">
-      <div class="item-icon" style="background:rgba(34,197,94,0.15); color:var(--green);">💬</div>
-      <div class="item-text">
-        <h3>Buy Keys / Support</h3>
-        <p>WhatsApp: 0766667855</p>
-      </div>
-      <div class="arrow">›</div>
-    </a>
-  </div>
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap"></div>
 
-  <div class="tab-bar">
-    <div class="tab active" onclick="notify('Features Tab')"><span>⊞</span>Features</div>
-    <div class="tab" onclick="notify('Files & Guides Tab')"><span>📁</span>Files</div>
-    <div class="tab" onclick="notify('Search Products')"><span>🔍</span>Search</div>
-    <div class="tab" onclick="notify('Backup & Restore')"><span>↻</span>Backup</div>
+  <!-- Confirm Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="card modal-card">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalMsg"></p>
+      <div class="modal-actions">
+        <button class="btn btn-sm" id="modalCancel" type="button">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="modalOk" type="button">Confirm</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    function notify(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 2200);
-    }
+    (() => {
+      "use strict";
+
+      /* =========================================================
+         CONFIG & CONSTANTS
+         Admin password strictly uppercase as requested: RAYAN7749
+         ========================================================= */
+      const ADMIN_PASS = "RAYAN7749";
+      const STORAGE_KEY = "obx_v9_state";
+      const DEVICE_KEY = "obx_v9_device_id";
+      const SIM_DEVICE_KEY = "obx_v9_sim_device_id";
+      const SESSION_KEY = "obx_v9_session";
+
+      const MODULES = [
+        { id: "aim_cal", name: "Aim Calibration", tag: "PRESET", desc: "Balanced reticle feel & swipe smoothness profile" },
+        { id: "chest_bias", name: "Chest Lock Bias", tag: "UI", desc: "Close-range upper-body drag curve reference" },
+        { id: "lag_opt", name: "Lag Stabilizer", tag: "PERF", desc: "Frame-drop reduction & low-heat checklist mode" },
+        { id: "aim_point", name: "Aim Point Sync", tag: "HUD", desc: "Centered crosshair alignment indicator preset" },
+        { id: "enemy_loc", name: "Radar Pulse", tag: "VISUAL", desc: "Audio & minimap awareness reminder overlay" },
+        { id: "moco_mark", name: "Moco Tag Sync", tag: "VISUAL", desc: "Target-tracking focus cue configuration" }
+      ];
+
+      const SENSI_SLIDERS = [
+        { id: "general", label: "General", min: 0, max: 200 },
+        { id: "redDot", label: "Red Dot", min: 0, max: 200 },
+        { id: "scope2x", label: "2x Scope", min: 0, max: 200 },
+        { id: "scope4x", label: "4x Scope", min: 0, max: 200 },
+        { id: "sniper", label: "Sniper Scope", min: 0, max: 200 },
+        { id: "freeLook", label: "Free Look", min: 0, max: 200 }
+      ];
+
+      const SENSI_PRESETS = {
+        iphone: {
+          rush:     { general: 192, redDot: 184, scope2x: 168, scope4x: 146, sniper: 96,  freeLook: 160, dpi: "iOS Refining: 118", fire: "46%" },
+          onetap:   { general: 198, redDot: 190, scope2x: 174, scope4x: 152, sniper: 88,  freeLook: 155, dpi: "iOS Refining: 120", fire: "42%" },
+          balanced: { general: 178, redDot: 165, scope2x: 152, scope4x: 132, sniper: 92,  freeLook: 148, dpi: "iOS Refining: 108", fire: "50%" },
+          sniper:   { general: 166, redDot: 150, scope2x: 136, scope4x: 122, sniper: 104, freeLook: 140, dpi: "iOS Refining: 100", fire: "52%" }
+        },
+        android_high: {
+          rush:     { general: 195, redDot: 186, scope2x: 170, scope4x: 148, sniper: 98,  freeLook: 165, dpi: "680 DPI", fire: "45%" },
+          onetap:   { general: 200, redDot: 194, scope2x: 178, scope4x: 156, sniper: 90,  freeLook: 160, dpi: "740 DPI", fire: "41%" },
+          balanced: { general: 182, redDot: 168, scope2x: 155, scope4x: 136, sniper: 94,  freeLook: 150, dpi: "580 DPI", fire: "49%" },
+          sniper:   { general: 170, redDot: 152, scope2x: 140, scope4x: 124, sniper: 108, freeLook: 142, dpi: "520 DPI", fire: "53%" }
+        },
+        android_mid: {
+          rush:     { general: 198, redDot: 188, scope2x: 174, scope4x: 154, sniper: 100, freeLook: 168, dpi: "620 DPI", fire: "44%" },
+          onetap:   { general: 200, redDot: 196, scope2x: 182, scope4x: 160, sniper: 92,  freeLook: 162, dpi: "700 DPI", fire: "40%" },
+          balanced: { general: 188, redDot: 174, scope2x: 160, scope4x: 140, sniper: 96,  freeLook: 154, dpi: "540 DPI", fire: "48%" },
+          sniper:   { general: 174, redDot: 158, scope2x: 144, scope4x: 128, sniper: 110, freeLook: 146, dpi: "480 DPI", fire: "52%" }
+        },
+        android_low: {
+          rush:     { general: 200, redDot: 192, scope2x: 180, scope4x: 162, sniper: 104, freeLook: 172, dpi: "560 DPI", fire: "46%" },
+          onetap:   { general: 200, redDot: 198, scope2x: 186, scope4x: 166, sniper: 96,  freeLook: 168, dpi: "600 DPI", fire: "43%" },
+          balanced: { general: 192, redDot: 180, scope2x: 166, scope4x: 148, sniper: 100, freeLook: 160, dpi: "500 DPI", fire: "50%" },
+          sniper:   { general: 180, redDot: 164, scope2x: 150, scope4x: 136, sniper: 114, freeLook: 150, dpi: "450 DPI", fire: "54%" }
+        }
+      };
+
+      /* =========================================================
+         STATE & STORAGE LAYER (swap here to connect Firebase/Supabase)
+         ========================================================= */
+      const defaultState = () => ({
+        keys: [],    // { id, code, label, durationMs, timerMode, createdAt, firstLoginAt, expiresAt, paused, boundDeviceId, boundDeviceMeta, resetCount, loginCount, lastLoginAt, expiredLogged }
+        logs: [],    // { id, ts, type, keyCode, label, deviceId, deviceMeta, detail }
+        resets: [],  // { id, ts, keyCode, label, prevDeviceId, prevDeviceMeta }
+        modules: { aim_cal: true, chest_bias: false, lag_opt: true, aim_point: false, enemy_loc: false, moco_mark: false },
+        sensi: { general: 192, redDot: 184, scope2x: 168, scope4x: 146, sniper: 96, freeLook: 160, dpi: "iOS Refining: 118", fire: "46%" }
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState(),
+            ...parsed,
+            keys: Array.isArray(parsed.keys) ? parsed.keys : [],
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            resets: Array.isArray(parsed.resets) ? parsed.resets : [],
+            modules: { ...defaultState().modules, ...(parsed.modules || {}) },
+            sensi: { ...defaultState().sensi, ...(parsed.sensi || {}) }
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let currentKeyFilter = "all";
+      let currentLogFilter = "all";
+      let activeSession = loadSession();
+      let isAdminOpen = false;
+      let tickTimer = null;
+      let confirmCallback = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          toast("Storage full. Consider clearing old logs.");
+        }
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveSession(sess) {
+        activeSession = sess;
+        try {
+          if (sess) localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+          else localStorage.removeItem(SESSION_KEY);
+        } catch {}
+      }
+
+      /* =========================================================
+         HELPERS
+         ========================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      function uid() {
+        return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function esc(str) {
+        return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function getDeviceMeta() {
+        const ua = navigator.userAgent || "";
+        let os = "Device";
+        if (/iPhone/i.test(ua)) os = "iPhone";
+        else if (/iPad/i.test(ua)) os = "iPad";
+        else if (/Android/i.test(ua)) os = "Android";
+        else if (/Windows/i.test(ua)) os = "Windows";
+        else if (/Mac/i.test(ua)) os = "macOS";
+        return `${os} • ${window.screen.width}×${window.screen.height}`;
+      }
+
+      function getRealDeviceId() {
+        let id = localStorage.getItem(DEVICE_KEY);
+        if (!id) {
+          const rand = () => Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "X");
+          id = `DEV-${rand()}-${rand()}`;
+          localStorage.setItem(DEVICE_KEY, id);
+        }
+        return id;
+      }
+
+      function getActiveDeviceId() {
+        return localStorage.getItem(SIM_DEVICE_KEY) || getRealDeviceId();
+      }
+
+      function randSegment(len = 4) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "";
+        const buf = window.crypto && window.crypto.getRandomValues
+          ? window.crypto.getRandomValues(new Uint32Array(len))
+          : null;
+        for (let i = 0; i < len; i++) {
+          const idx = buf ? buf[i] % chars.length : Math.floor(Math.random() * chars.length);
+          out += chars[idx];
+        }
+        return out;
+      }
+
+      function genKeyCode(prefix) {
+        const clean = (prefix || "OBX").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || "OBX";
+        return `${clean}-${randSegment(4)}-${randSegment(4)}`;
+      }
+
+      function fmtDate(ts) {
+        if (!ts) return "—";
+        const d = new Date(ts);
+        return d.toLocaleString("en-GB", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+        });
+      }
+
+      function fmtDurationMs(ms) {
+        if (ms === null || ms === undefined) return "LIFETIME";
+        if (ms <= 0) return "EXPIRED";
+        const totalSec = Math.floor(ms / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hrs = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        if (days > 0) return `${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s`;
+        if (hrs > 0) return `${hrs}h ${pad(mins)}m ${pad(secs)}s`;
+        return `${pad(mins)}m ${pad(secs)}s`;
+      }
+
+      function fmtPlanLabel(k) {
+        if (k.durationMs === null) return "Lifetime";
+        const mins = Math.round(k.durationMs / 60000);
+        if (mins < 60) return `${mins} min`;
+        const hrs = mins / 60;
+        if (hrs < 24 && Number.isInteger(hrs)) return `${hrs} hr`;
+        const days = hrs / 24;
+        if (Number.isInteger(days)) return `${days} day${days === 1 ? "" : "s"}`;
+        return `${Math.round(hrs)} hr`;
+      }
+
+      function getKeyStatus(k, now = Date.now()) {
+        if (k.paused) return "paused";
+        if (k.expiresAt !== null && now >= k.expiresAt) return "expired";
+        if (!k.firstLoginAt && k.expiresAt === null && k.durationMs !== null) return "unused";
+        if (!k.firstLoginAt && k.timerMode === "first_login") return "unused";
+        return "active";
+      }
+
+      function addLog(type, keyCode, label, deviceId, detail) {
+        state.logs.unshift({
+          id: uid(),
+          ts: Date.now(),
+          type,
+          keyCode: keyCode || "—",
+          label: label || "",
+          deviceId: deviceId || getActiveDeviceId(),
+          deviceMeta: getDeviceMeta(),
+          detail
+        });
+        if (state.logs.length > 400) state.logs.length = 400;
+        saveState();
+      }
+
+      async function copyText(text, successMsg = "Copied!") {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error("fallback");
+          }
+          toast(successMsg);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            document.execCommand("copy");
+            toast(successMsg);
+          } catch {
+            toast("Copy failed. Select text manually.");
+          }
+          ta.remove();
+        }
+      }
+
+      function toast(msg) {
+        const wrap = $("toastWrap");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+
+      function openConfirm(title, message, onOk, okLabel = "Confirm") {
+        $("modalTitle").textContent = title;
+        $("modalMsg").textContent = message;
+        $("modalOk").textContent = okLabel;
+        confirmCallback = onOk;
+        $("modalBackdrop").classList.remove("hidden");
+      }
+
+      function closeConfirm() {
+        confirmCallback = null;
+        $("modalBackdrop").classList.add("hidden");
+      }
+
+      /* =========================================================
+         VIEW ROUTING & SIM BAR
+         ========================================================= */
+      function updateSimBar() {
+        const simId = localStorage.getItem(SIM_DEVICE_KEY);
+        const activeId = getActiveDeviceId();
+        $("loginDeviceTag").textContent = activeId;
+        if (simId) {
+          $("simBar").classList.remove("hidden");
+          $("simBarId").textContent = simId;
+        } else {
+          $("simBar").classList.add("hidden");
+        }
+      }
+
+      function showView(name) {
+        $("loginView").classList.toggle("hidden", name !== "login");
+        $("userView").classList.toggle("hidden", name !== "user");
+        $("adminView").classList.toggle("hidden", name !== "admin");
+        isAdminOpen = (name === "admin");
+        updateSimBar();
+        if (name === "user") renderUserPanel();
+        if (name === "admin") renderAdminAll();
+      }
+
+      function showLoginError(msg) {
+        const box = $("loginError");
+        if (!msg) {
+          box.classList.add("hidden");
+          box.textContent = "";
+          return;
+        }
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+
+      /* =========================================================
+         AUTHENTICATION & AUTO-EXPIRY CHECK
+         ========================================================= */
+      function validateAndLogin(rawInput) {
+        const input = (rawInput || "").trim();
+        if (!input) {
+          showLoginError("Please enter your access key.");
+          return;
+        }
+
+        // Hidden Admin Access (strict uppercase RAYAN7749)
+        if (input === ADMIN_PASS) {
+          showLoginError("");
+          $("accessKeyInput").value = "";
+          showView("admin");
+          toast("Admin Command Center unlocked");
+          return;
+        }
+
+        const keyCode = input.toUpperCase();
+        const devId = getActiveDeviceId();
+        const now = Date.now();
+        const k = state.keys.find((x) => x.code.toUpperCase() === keyCode);
+
+        if (!k) {
+          addLog("INVALID", keyCode, "", devId, "Key not found");
+          showLoginError("Invalid access key. Check spelling or contact RayanXStore.");
+          return;
+        }
+
+        if (k.paused) {
+          addLog("PAUSED_BLOCKED", k.code, k.label, devId, "Blocked — key paused by admin");
+          showLoginError("This key has been paused/suspended by admin.");
+          return;
+        }
+
+        if (k.expiresAt !== null && now >= k.expiresAt) {
+          if (!k.expiredLogged) {
+            k.expiredLogged = true;
+            addLog("AUTO_EXPIRED", k.code, k.label, devId, "Key reached expiry time");
+          } else {
+            addLog("EXPIRED_BLOCKED", k.code, k.label, devId, "Blocked — key expired");
+          }
+          showLoginError(`This key expired on ${fmtDate(k.expiresAt)}.`);
+          return;
+        }
+
+        // One-device lock check
+        if (k.boundDeviceId && k.boundDeviceId !== devId) {
+          addLog("DEVICE_MISMATCH", k.code, k.label, devId, `Locked to ${k.boundDeviceId}`);
+          showLoginError(`Key locked to another device (${k.boundDeviceId}). Ask admin for a device reset.`);
+          return;
+        }
+
+        // First activation or re-login
+        const isFirstBind = !k.boundDeviceId;
+        if (isFirstBind) {
+          k.boundDeviceId = devId;
+          k.boundDeviceMeta = getDeviceMeta();
+        }
+        if (!k.firstLoginAt) {
+          k.firstLoginAt = now;
+          if (k.timerMode === "first_login" && k.durationMs !== null) {
+            k.expiresAt = now + k.durationMs;
+          }
+        }
+        k.lastLoginAt = now;
+        k.loginCount = (k.loginCount || 0) + 1;
+
+        addLog(
+          "LOGIN_OK",
+          k.code,
+          k.label,
+          devId,
+          isFirstBind ? `Activated & locked (${k.boundDeviceMeta})` : "Verified re-login"
+        );
+        saveSession({ keyId: k.id, keyCode: k.code, deviceId: devId, loggedAt: now });
+        showLoginError("");
+        $("accessKeyInput").value = "";
+        showView("user");
+        toast(isFirstBind ? "Key activated & locked to this device" : "Welcome back!");
+      }
+
+      function enforceAutoExpiry() {
+        const now = Date.now();
+        let changed = false;
+
+        // Sweep all keys to log exact expiration transitions once
+        for (const k of state.keys) {
+          if (k.expiresAt !== null && now >= k.expiresAt && !k.expiredLogged) {
+            k.expiredLogged = true;
+            addLog("AUTO_EXPIRED", k.code, k.label, k.boundDeviceId || "—", "Reached exact expiration");
+            changed = true;
+          }
+        }
+        if (changed) saveState();
+
+        // Check active user session
+        if (activeSession && !isAdminOpen) {
+          const k = state.keys.find((x) => x.id === activeSession.keyId);
+          const activeDev = getActiveDeviceId();
+          if (!k) {
+            saveSession(null);
+            showView("login");
+            showLoginError("Your license key was removed by admin.");
+            return;
+          }
+          if (k.paused) {
+            saveSession(null);
+            showView("login");
+            showLoginError("Session ended — key paused by admin.");
+            return;
+          }
+          if (k.expiresAt !== null && now >= k.expiresAt) {
+            saveSession(null);
+            showView("login");
+            showLoginError("Your license key has expired. Renew with RayanXStore.");
+            return;
+          }
+          if (!k.boundDeviceId || k.boundDeviceId !== activeDev) {
+            saveSession(null);
+            showView("login");
+            showLoginError("Device lock was reset. Please sign in again.");
+            return;
+          }
+          updateUserCountdown(k, now);
+        }
+
+        // Update live countdown texts inside Admin Keys view without disturbing focus
+        if (isAdminOpen) {
+          document.querySelectorAll("[data-cd-key]").forEach((el) => {
+            const k = state.keys.find((x) => x.id === el.dataset.cdKey);
+            if (!k) return;
+            const st = getKeyStatus(k, now);
+            if (st === "expired") {
+              if (el.textContent !== "EXPIRED") renderAdminAll();
+            } else if (k.expiresAt !== null) {
+              el.textContent = fmtDurationMs(k.expiresAt - now);
+            } else if (k.durationMs === null) {
+              el.textContent = "LIFETIME";
+            } else {
+              el.textContent = `Starts on login (${fmtPlanLabel(k)})`;
+            }
+          });
+        }
+      }
+
+      /* =========================================================
+         USER PANEL
+         ========================================================= */
+      function updateUserCountdown(k, now = Date.now()) {
+        const el = $("uCountdown");
+        if (k.expiresAt === null) {
+          el.textContent = "LIFETIME";
+          el.className = "meta-v green";
+          return;
+        }
+        const rem = k.expiresAt - now;
+        el.textContent = fmtDurationMs(rem);
+        el.className = rem < 3600000 ? "meta-v amber" : "meta-v green";
+      }
+
+      function renderUserPanel() {
+        const k = activeSession && state.keys.find((x) => x.id === activeSession.keyId);
+        if (!k) return;
+        $("uKeyCode").textContent = k.code;
+        $("uDeviceId").textContent = k.boundDeviceId || getActiveDeviceId();
+        updateUserCountdown(k);
+        renderModules();
+        renderSensiSliders();
+      }
+
+      function renderModules() {
+        const grid = $("moduleGrid");
+        grid.innerHTML = MODULES.map((m) => {
+          const on = Boolean(state.modules[m.id]);
+          return `
+            <div class="card module-card ${on ? "on" : ""}" data-mod="${esc(m.id)}" role="switch" aria-checked="${on}" tabindex="0">
+              <div class="module-info">
+                <h3>${esc(m.name)} <span class="module-tag">${esc(m.tag)}</span></h3>
+                <p>${esc(m.desc)}</p>
+              </div>
+              <div class="switch" aria-hidden="true"></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderSensiSliders() {
+        const list = $("sliderList");
+        list.innerHTML = SENSI_SLIDERS.map((s) => {
+          const val = state.sensi[s.id] ?? 150;
+          return `
+            <div>
+              <div class="slider-head">
+                <span>${esc(s.label)}</span>
+                <span class="slider-val" id="val_${esc(s.id)}">${val}</span>
+              </div>
+              <input type="range" min="${s.min}" max="${s.max}" value="${val}" data-sensi="${esc(s.id)}" />
+            </div>
+          `;
+        }).join("");
+        $("recDpi").textContent = state.sensi.dpi || "—";
+        $("recFireBtn").textContent = state.sensi.fire || "—";
+      }
+
+      /* =========================================================
+         ADMIN RENDERING
+         ========================================================= */
+      function renderAdminAll() {
+        const now = Date.now();
+        let active = 0, unused = 0, paused = 0, expired = 0, locked = 0;
+        for (const k of state.keys) {
+          const st = getKeyStatus(k, now);
+          if (st === "active") active++;
+          else if (st === "unused") unused++;
+          else if (st === "paused") paused++;
+          else if (st === "expired") expired++;
+          if (k.boundDeviceId) locked++;
+        }
+
+        const kpis = [
+          { lbl: "Total Keys", val: state.keys.length },
+          { lbl: "Active", val: active },
+          { lbl: "Locked Dev", val: locked },
+          { lbl: "Paused", val: paused },
+          { lbl: "Expired", val: expired },
+          { lbl: "Resets", val: state.resets.length }
+        ];
+        $("adminKpis").innerHTML = kpis.map((item) => `
+          <div class="card kpi-card">
+            <div class="kpi-val">${item.val}</div>
+            <div class="kpi-lbl">${esc(item.lbl)}</div>
+          </div>
+        `).join("");
+
+        renderKeysList();
+        renderLogsList();
+        renderResetsList();
+      }
+
+      function badgeForStatus(st) {
+        if (st === "active") return `<span class="badge b-active">Active</span>`;
+        if (st === "unused") return `<span class="badge b-unused">Unused</span>`;
+        if (st === "paused") return `<span class="badge b-paused">Paused</span>`;
+        return `<span class="badge b-expired">Expired</span>`;
+      }
+
+      function renderKeysList() {
+        const q = ($("keySearchInput").value || "").trim().toLowerCase();
+        const now = Date.now();
+        const filtered = state.keys.filter((k) => {
+          const st = getKeyStatus(k, now);
+          if (currentKeyFilter === "locked" && !k.boundDeviceId) return false;
+          if (currentKeyFilter !== "all" && currentKeyFilter !== "locked" && st !== currentKeyFilter) return false;
+          if (q) {
+            const hay = `${k.code} ${k.label || ""} ${k.boundDeviceId || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const box = $("keysList");
+        if (!filtered.length) {
+          box.innerHTML = `<div class="empty-state">No keys match this filter yet. Generate keys from the Generate tab.</div>`;
+          return;
+        }
+
+        box.innerHTML = filtered.map((k) => {
+          const st = getKeyStatus(k, now);
+          const cd = st === "expired"
+            ? "EXPIRED"
+            : k.expiresAt !== null
+              ? fmtDurationMs(k.expiresAt - now)
+              : k.durationMs === null
+                ? "LIFETIME"
+                : `Starts on login (${fmtPlanLabel(k)})`;
+
+          return `
+            <article class="key-card">
+              <div class="key-card-top">
+                <div>
+                  <div class="key-code">${esc(k.code)}</div>
+                  <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">
+                    ${esc(k.label || "No buyer label")} &bull; ${esc(fmtPlanLabel(k))}
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  ${k.boundDeviceId ? `<span class="badge b-info">1-DEV LOCK</span>` : ""}
+                  ${badgeForStatus(st)}
+                </div>
+              </div>
+
+              <div class="key-meta-grid">
+                <div>
+                  <div class="km-lbl">Remaining</div>
+                  <div class="km-val" data-cd-key="${esc(k.id)}">${esc(cd)}</div>
+                </div>
+                <div>
+                  <div class="km-lbl">Expires At</div>
+                  <div class="km-val">${k.expiresAt ? esc(fmtDate(k.expiresAt)) : (k.durationMs === null ? "Never" : "On 1st Login")}</div>
+                </div>
+                <div>
+                  <div class="km-lbl">Device ID</div>
+                  <div class="km-val">${k.boundDeviceId ? esc(k.boundDeviceId) : "Unbound"}</div>
+                </div>
+                <div>
+                  <div class="km-lbl">Logins / Resets</div>
+                  <div class="km-val">${k.loginCount || 0} / ${k.resetCount || 0}</div>
+                </div>
+              </div>
+
+              <div class="key-actions">
+                <button class="btn btn-sm" data-action="copy" data-id="${esc(k.id)}" type="button">Copy</button>
+                <button class="btn btn-sm" data-action="copywa" data-id="${esc(k.id)}" type="button">WhatsApp Msg</button>
+                <button class="btn btn-sm ${k.paused ? "btn-ok" : "btn-warn"}" data-action="toggle-pause" data-id="${esc(k.id)}" type="button">
+                  ${k.paused ? "Resume" : "Stop / Pause"}
+                </button>
+                <button class="btn btn-sm" data-action="reset-dev" data-id="${esc(k.id)}" type="button" ${k.boundDeviceId ? "" : "disabled style='opacity:0.45; cursor:not-allowed;'"}>
+                  Reset Device
+                </button>
+                <button class="btn btn-sm btn-danger" data-action="delete" data-id="${esc(k.id)}" type="button">Delete</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function logBadge(type) {
+        if (type === "LOGIN_OK") return `<span class="badge b-active">Login OK</span>`;
+        if (type === "AUTO_EXPIRED") return `<span class="badge b-expired">Auto Expired</span>`;
+        if (type === "DEVICE_MISMATCH") return `<span class="badge b-expired">Device Blocked</span>`;
+        if (type === "PAUSED_BLOCKED") return `<span class="badge b-paused">Paused Block</span>`;
+        if (type === "EXPIRED_BLOCKED") return `<span class="badge b-expired">Expired Block</span>`;
+        return `<span class="badge b-danger">Invalid Key</span>`;
+      }
+
+      function renderLogsList() {
+        const filtered = state.logs.filter((l) => {
+          if (currentLogFilter === "all") return true;
+          if (currentLogFilter === "LOGIN_OK") return l.type === "LOGIN_OK";
+          if (currentLogFilter === "AUTO_EXPIRED") return l.type === "AUTO_EXPIRED" || l.type === "EXPIRED_BLOCKED";
+          return ["DEVICE_MISMATCH", "PAUSED_BLOCKED", "INVALID", "EXPIRED_BLOCKED"].includes(l.type);
+        });
+
+        const box = $("logsList");
+        if (!filtered.length) {
+          box.innerHTML = `<div class="empty-state">No login or security events recorded yet.</div>`;
+          return;
+        }
+
+        box.innerHTML = filtered.slice(0, 120).map((l) => `
+          <div class="log-row">
+            <div class="log-main">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                ${logBadge(l.type)}
+                <strong style="font-family:var(--font-mono); font-size:12.5px;">${esc(l.keyCode)}</strong>
+                ${l.label ? `<span style="color:var(--text-dim); font-size:11.5px;">(${esc(l.label)})</span>` : ""}
+              </div>
+              <div class="log-sub">${esc(l.detail)} &bull; ${esc(l.deviceId)} &bull; ${esc(l.deviceMeta)}</div>
+            </div>
+            <div class="log-sub">${esc(fmtDate(l.ts))}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderResetsList() {
+        const box = $("resetsList");
+        if (!state.resets.length) {
+          box.innerHTML = `<div class="empty-state">No device resets performed yet.</div>`;
+          return;
+        }
+        box.innerHTML = state.resets.map((r) => `
+          <div class="log-row">
+            <div class="log-main">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="badge b-info">Device Reset</span>
+                <strong style="font-family:var(--font-mono); font-size:12.5px;">${esc(r.keyCode)}</strong>
+                ${r.label ? `<span style="color:var(--text-dim); font-size:11.5px;">(${esc(r.label)})</span>` : ""}
+              </div>
+              <div class="log-sub">Removed: ${esc(r.prevDeviceId)} (${esc(r.prevDeviceMeta || "Device")})</div>
+            </div>
+            <div class="log-sub">${esc(fmtDate(r.ts))}</div>
+          </div>
+        `).join("");
+      }
+
+      function buildWhatsAppMsg(k) {
+        return [
+          `OBSIDIAN // X — RAYANXSTORE`,
+          `Access Key: ${k.code}`,
+          `Plan: ${fmtPlanLabel(k)} (1-Device Lock)`,
+          k.label ? `Buyer: ${k.label}` : null,
+          `Timer: ${k.timerMode === "first_login" && !k.firstLoginAt ? "Starts on first login" : (k.expiresAt ? fmtDate(k.expiresAt) : "Lifetime")}`
+        ].filter(Boolean).join("\n");
+      }
+
+      /* =========================================================
+         EVENT LISTENERS
+         ========================================================= */
+      $("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        validateAndLogin($("accessKeyInput").value);
+      });
+
+      $("pasteKeyBtn").addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            $("accessKeyInput").value = text.trim();
+            toast("Pasted from clipboard");
+          }
+        } catch {
+          $("accessKeyInput").focus();
+          toast("Long-press the input box to paste");
+        }
+      });
+
+      $("userLogoutBtn").addEventListener("click", () => {
+        saveSession(null);
+        showView("login");
+        toast("Logged out");
+      });
+
+      $("adminExitBtn").addEventListener("click", () => {
+        showView("login");
+      });
+
+      // Simulated Device Switcher (for testing 1-device lock on same phone)
+      $("simDeviceBtn").addEventListener("click", () => {
+        const rand = randSegment(4);
+        const simId = `SIM-${rand}-TEST`;
+        localStorage.setItem(SIM_DEVICE_KEY, simId);
+        updateSimBar();
+        toast(`Switched to ${simId}. Exit & test a locked key!`);
+      });
+
+      $("resetSimBtn").addEventListener("click", () => {
+        localStorage.removeItem(SIM_DEVICE_KEY);
+        updateSimBar();
+        toast("Returned to real device ID");
+      });
+
+      // User Tabs
+      document.querySelectorAll("[data-user-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.userTab;
+          document.querySelectorAll("[data-user-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+          $("userTabControls").classList.toggle("hidden", t !== "controls");
+          $("userTabSensi").classList.toggle("hidden", t !== "sensi");
+        });
+      });
+
+      // Module toggle clicks
+      $("moduleGrid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-mod]");
+        if (!card) return;
+        const id = card.dataset.mod;
+        state.modules[id] = !state.modules[id];
+        saveState();
+        renderModules();
+        const mod = MODULES.find((m) => m.id === id);
+        toast(`${mod.name} ${state.modules[id] ? "enabled" : "disabled"}`);
+      });
+
+      $("moduleGrid").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest("[data-mod]");
+          if (card) { e.preventDefault(); card.click(); }
+        }
+      });
+
+      // Module Presets
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.preset;
+          if (p === "all") MODULES.forEach((m) => state.modules[m.id] = true);
+          else if (p === "off") MODULES.forEach((m) => state.modules[m.id] = false);
+          else if (p === "balanced") state.modules = { aim_cal: true, chest_bias: false, lag_opt: true, aim_point: true, enemy_loc: false, moco_mark: false };
+          else if (p === "rush") state.modules = { aim_cal: true, chest_bias: true, lag_opt: true, aim_point: true, enemy_loc: false, moco_mark: true };
+          saveState();
+          renderModules();
+          toast(`Preset applied: ${p.toUpperCase()}`);
+        });
+      });
+
+      // Sensi Sliders & Generator
+      $("sliderList").addEventListener("input", (e) => {
+        const id = e.target.dataset.sensi;
+        if (!id) return;
+        const v = Number(e.target.value);
+        state.sensi[id] = v;
+        const lbl = $(`val_${id}`);
+        if (lbl) lbl.textContent = v;
+        saveState();
+      });
+
+      $("genSensiBtn").addEventListener("click", () => {
+        const dev = $("sensiDevice").value;
+        const style = $("sensiStyle").value;
+        const base = SENSI_PRESETS[dev][style];
+        state.sensi = { ...base };
+        saveState();
+        renderSensiSliders();
+        toast("Optimal 0–200 sensitivity loaded");
+      });
+
+      $("copySensiBtn").addEventListener("click", () => {
+        const s = state.sensi;
+        const txt = [
+          `OBSIDIAN // X — SENSITIVITY (0–200)`,
+          `Device: ${$("sensiDevice").selectedOptions[0].text}`,
+          `Playstyle: ${$("sensiStyle").selectedOptions[0].text}`,
+          `General: ${s.general} | Red Dot: ${s.redDot}`,
+          `2x Scope: ${s.scope2x} | 4x Scope: ${s.scope4x}`,
+          `Sniper: ${s.sniper} | Free Look: ${s.freeLook}`,
+          `${s.dpi} | Fire Button: ${s.fire}`
+        ].join("\n");
+        copyText(txt, "Sensitivity settings copied!");
+      });
+
+      // Admin Tabs
+      document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.adminTab;
+          document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+          $("adminTabGenerate").classList.toggle("hidden", t !== "generate");
+          $("adminTabKeys").classList.toggle("hidden", t !== "keys");
+          $("adminTabLogs").classList.toggle("hidden", t !== "logs");
+          $("adminTabResets").classList.toggle("hidden", t !== "resets");
+          renderAdminAll();
+        });
+      });
+
+      // Quick duration chips
+      document.querySelectorAll("[data-dur]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const [val, unit] = chip.dataset.dur.split(":");
+          $("genDurVal").value = val;
+          $("genDurUnit").value = unit;
+          document.querySelectorAll("[data-dur]").forEach((c) => c.classList.toggle("active", c === chip));
+        });
+      });
+
+      $("genDurUnit").addEventListener("change", () => {
+        if ($("genDurUnit").value === "lifetime") $("genDurVal").value = 0;
+        else if (Number($("genDurVal").value) <= 0) $("genDurVal").value = 1;
+      });
+
+      // Generate Keys Form
+      $("genForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const label = $("genLabel").value.trim();
+        const prefix = $("genPrefix").value.trim() || "OBX";
+        const unit = $("genDurUnit").value;
+        const val = Math.max(0, Number($("genDurVal").value) || 0);
+        const qty = Math.min(20, Math.max(1, Math.floor(Number($("genQty").value) || 1)));
+        const timerMode = $("genTimerMode").value;
+
+        let durationMs = null;
+        if (unit !== "lifetime") {
+          if (val <= 0) {
+            toast("Enter a duration greater than 0");
+            return;
+          }
+          const mult = unit === "minutes" ? 60000 : unit === "hours" ? 3600000 : 86400000;
+          durationMs = val * mult;
+        }
+
+        const now = Date.now();
+        const created = [];
+        for (let i = 0; i < qty; i++) {
+          let code;
+          do { code = genKeyCode(prefix); } while (state.keys.some((k) => k.code === code));
+          const keyObj = {
+            id: uid(),
+            code,
+            label: qty > 1 && label ? `${label} #${i + 1}` : label,
+            durationMs,
+            timerMode: durationMs === null ? "lifetime" : timerMode,
+            createdAt: now,
+            firstLoginAt: null,
+            expiresAt: (durationMs !== null && timerMode === "immediate") ? now + durationMs : null,
+            paused: false,
+            boundDeviceId: null,
+            boundDeviceMeta: null,
+            resetCount: 0,
+            loginCount: 0,
+            lastLoginAt: null,
+            expiredLogged: false
+          };
+          state.keys.unshift(keyObj);
+          created.push(keyObj);
+        }
+        saveState();
+        renderAdminAll();
+
+        const box = $("newlyGeneratedBox");
+        box.classList.remove("hidden");
+        box.innerHTML = created.map((k) => `
+          <div class="new-key-row">
+            <div>
+              <div class="key-code">${esc(k.code)}</div>
+              <div style="font-size:11.5px; color:#a7f3d0;">${esc(fmtPlanLabel(k))} &bull; ${k.timerMode === "immediate" ? "Timer running now" : (k.durationMs === null ? "Never expires" : "Starts on 1st login")}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm" data-new-copy="${esc(k.code)}" type="button">Copy Key</button>
+              <button class="btn btn-sm btn-primary" data-new-wa="${esc(k.id)}" type="button">WhatsApp</button>
+            </div>
+          </div>
+        `).join("");
+
+        $("genLabel").value = "";
+        toast(`Generated ${qty} key${qty > 1 ? "s" : ""}`);
+      });
+
+      $("newlyGeneratedBox").addEventListener("click", (e) => {
+        const copyBtn = e.target.closest("[data-new-copy]");
+        if (copyBtn) { copyText(copyBtn.dataset.newCopy, "Key copied!"); return; }
+        const waBtn = e.target.closest("[data-new-wa]");
+        if (waBtn) {
+          const k = state.keys.find((x) => x.id === waBtn.dataset.newWa);
+          if (k) copyText(buildWhatsAppMsg(k), "WhatsApp message copied!");
+        }
+      });
+
+      // Key Search & Filter
+      $("keySearchInput").addEventListener("input", renderKeysList);
+
+      $("keyFilters").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-filter]");
+        if (!chip) return;
+        currentKeyFilter = chip.dataset.filter;
+        $("keyFilters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderKeysList();
+      });
+
+      // Key Card Actions
+      $("keysList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const k = state.keys.find((x) => x.id === id);
+        if (!k) return;
+
+        if (action === "copy") {
+          copyText(k.code, "Key copied!");
+        } else if (action === "copywa") {
+          copyText(buildWhatsAppMsg(k), "WhatsApp message copied!");
+        } else if (action === "toggle-pause") {
+          k.paused = !k.paused;
+          saveState();
+          renderAdminAll();
+          toast(k.paused ? "Key stopped / paused" : "Key resumed");
+        } else if (action === "reset-dev") {
+          if (!k.boundDeviceId) return;
+          openConfirm(
+            "Reset Device Lock?",
+            `Remove device ${k.boundDeviceId} from ${k.code}? The next device to sign in will lock it.`,
+            () => {
+              state.resets.unshift({
+                id: uid(),
+                ts: Date.now(),
+                keyCode: k.code,
+                label: k.label,
+                prevDeviceId: k.boundDeviceId,
+                prevDeviceMeta: k.boundDeviceMeta
+              });
+              k.boundDeviceId = null;
+              k.boundDeviceMeta = null;
+              k.resetCount = (k.resetCount || 0) + 1;
+              saveState();
+              renderAdminAll();
+              toast("Device lock reset");
+            },
+            "Reset Device"
+          );
+        } else if (action === "delete") {
+          openConfirm(
+            "Delete Key?",
+            `Permanently remove ${k.code}? This cannot be undone.`,
+            () => {
+              state.keys = state.keys.filter((x) => x.id !== id);
+              saveState();
+              renderAdminAll();
+              toast("Key deleted");
+            },
+            "Delete"
+          );
+        }
+      });
+
+      // Log filters & clear
+      $("logFilters").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-lfilter]");
+        if (!chip) return;
+        currentLogFilter = chip.dataset.lfilter;
+        $("logFilters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderLogsList();
+      });
+
+      $("clearLogsBtn").addEventListener("click", () => {
+        openConfirm("Clear Login Logs?", "Delete all recorded login and security logs?", () => {
+          state.logs = [];
+          saveState();
+          renderAdminAll();
+          toast("Logs cleared");
+        }, "Clear");
+      });
+
+      $("clearResetsBtn").addEventListener("click", () => {
+        openConfirm("Clear Reset History?", "Delete all device reset history records?", () => {
+          state.resets = [];
+          saveState();
+          renderAdminAll();
+          toast("Reset history cleared");
+        }, "Clear");
+      });
+
+      // Backup Export / Import
+      $("exportBtn").addEventListener("click", () => {
+        copyText(JSON.stringify(state, null, 2), "Backup JSON copied!");
+      });
+
+      $("toggleImportBtn").addEventListener("click", () => {
+        $("importBox").classList.toggle("hidden");
+      });
+
+      $("doImportBtn").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse($("importJson").value.trim());
+          if (!Array.isArray(parsed.keys)) throw new Error("Invalid backup format");
+          state = {
+            ...defaultState(),
+            ...parsed,
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            resets: Array.isArray(parsed.resets) ? parsed.resets : []
+          };
+          saveState();
+          $("importJson").value = "";
+          $("importBox").classList.add("hidden");
+          renderAdminAll();
+          toast("Backup restored!");
+        } catch {
+          toast("Invalid JSON backup");
+        }
+      });
+
+      // Modal events
+      $("modalCancel").addEventListener("click", closeConfirm);
+      $("modalOk").addEventListener("click", () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (cb) cb();
+      });
+      $("modalBackdrop").addEventListener("click", (e) => {
+        if (e.target === $("modalBackdrop")) closeConfirm();
+      });
+
+      /* =========================================================
+         INIT
+         ========================================================= */
+      updateSimBar();
+      if (activeSession) {
+        const k = state.keys.find((x) => x.id === activeSession.keyId);
+        if (k && !k.paused && (k.expiresAt === null || Date.now() < k.expiresAt) && k.boundDeviceId === getActiveDeviceId()) {
+          showView("user");
+        } else {
+          saveSession(null);
+          showView("login");
+        }
+      } else {
+        showView("login");
+      }
+
+      tickTimer = setInterval(enforceAutoExpiry, 1000);
+    })();
   </script>
 </body>
 </html>
